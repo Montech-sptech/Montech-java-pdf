@@ -37,3 +37,8 @@ build/
 
 ### Mac OS ###
 .DS_Store
+
+# Arquivo de textos
+AGENTS.md
+dashDados.md
+diario.md

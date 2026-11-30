@@ -4,12 +4,14 @@ import com.openhtmltopdf.pdfboxout.PdfRendererBuilder;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.OutputStream;
+import java.nio.file.Path;
 
 public class ConversorPdf {
 
-    public void converterHtmlParaPdf(String html, String nomeArquivo) {
+    public Path converterHtmlParaPdf(String html, String nomeArquivo) {
         System.out.printf("Iniciando conversão do HTML para %s%n", nomeArquivo);
 
+        Path caminhoArquivo = Path.of(nomeArquivo);
         try (OutputStream arquivo = new FileOutputStream(nomeArquivo)) {
             PdfRendererBuilder builder = new PdfRendererBuilder();
             builder.useFastMode();
@@ -19,8 +21,9 @@ public class ConversorPdf {
             builder.run();
 
             System.out.println("Arquivo gerado com sucesso!");
+            return caminhoArquivo;
         } catch (IOException e) {
-            System.out.println("Erro ao gerar o PDF: " + e.getMessage());
+            throw new IllegalStateException("Erro ao gerar o PDF: " + e.getMessage(), e);
         }
     }
 }
