@@ -1,0 +1,8 @@
+.git
+.gitignore
+.idea
+target
+diario.md
+README.md
+dashDados.md
+*.log
