@@ -1,6 +1,6 @@
 <mxfile host="Electron">
   <diagram name="Geração e download do PDF mensal" id="seq-pdf-mensal">
-    <mxGraphModel dx="1776" dy="1079" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1100" pageHeight="900" math="0" shadow="0">
+    <mxGraphModel dx="1338" dy="813" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1100" pageHeight="900" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
@@ -8,7 +8,7 @@
           <mxGeometry height="60" width="30" x="105" y="55" as="geometry" />
         </mxCell>
         <mxCell id="c3" parent="1" style="shape=umlBoundary;whiteSpace=wrap;html=1;fontSize=11;" value="Sistema Web" vertex="1">
-          <mxGeometry height="70" width="80" x="270" y="40" as="geometry" />
+          <mxGeometry height="70" width="90" x="260" y="40" as="geometry" />
         </mxCell>
         <mxCell id="c4" parent="1" style="shape=umlControl;whiteSpace=wrap;html=1;fontSize=11;" value="Função de download" vertex="1">
           <mxGeometry height="80" width="80" x="460" y="30" as="geometry" />
@@ -154,7 +154,7 @@
             <mxPoint x="875" y="505" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="c36" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=block;endFill=1;curved=0;rounded=0;fontSize=11;" value="clica em Baixar PDF">
+        <mxCell id="c36" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=block;endFill=1;curved=0;rounded=0;fontSize=11;" value="clica em Baixar Relatorio">
           <mxGeometry relative="1" as="geometry">
             <mxPoint x="125" y="590" as="sourcePoint" />
             <mxPoint x="305" y="590" as="targetPoint" />
