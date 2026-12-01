@@ -43,16 +43,6 @@ public class RelatorioFinanceiroMapper {
         r.setMediaDiariaAnterior(calcularValorAnterior(r.getMediaDiaria(), r.getVariacaoMediaPct()));
         r.setVariacaoMediaNivel(definirNivelVariacao(r.getVariacaoMediaPct(), true));
 
-        r.setVoos(numeroInteiro(raiz, "voos_mes", 0));
-        r.setVoosAnterior(numeroInteiro(raiz, "voos_mes_anterior_mesmo_periodo", 0));
-        r.setVariacaoVoosPct(numero(raiz, "variacao_voos_pct", 0.0));
-
-        r.setCustoPorVoo(numero(raiz, "custo_por_voo_brl", 0.0));
-        Double custoPorVooAnterior = calcularCustoPorVooAnterior(raiz, r);
-        r.setCustoPorVooAnterior(custoPorVooAnterior);
-        r.setVariacaoCustoPorVooPct(calcularVariacaoPercentual(custoPorVooAnterior, r.getCustoPorVoo()));
-        r.setVariacaoCustoPorVooNivel(definirNivelVariacao(r.getVariacaoCustoPorVooPct(), true));
-
         JsonNode diaMaisCaro = raiz.path("dia_mais_caro");
         JsonNode diaMaisBarato = raiz.path("dia_mais_barato");
         r.setDiaMaisCaro(parseDia(diaMaisCaro.path("dia")));
@@ -76,7 +66,6 @@ public class RelatorioFinanceiroMapper {
             String categoria = texto(item, "categoria", "Não informado");
             servicos.add(new ServicoCusto(
                     categoria,
-                    categoria,
                     numero(item, "valor_brl", 0.0),
                     numero(item, "pct", 0.0)
             ));
@@ -94,18 +83,10 @@ public class RelatorioFinanceiroMapper {
             dias.add(new DiaCusto(
                     parseDia(item.path("dia")),
                     numero(item, "gasto_brl", 0.0),
-                    numero(item, "acumulado_brl", 0.0),
-                    numeroInteiro(item, "voos", 0)
+                    numero(item, "acumulado_brl", 0.0)
             ));
         }
         return dias;
-    }
-
-    private Double calcularCustoPorVooAnterior(JsonNode raiz, RelatorioFinanceiro r) {
-        if (r.getVoosAnterior() != null && r.getVoosAnterior() > 0) {
-            return r.getTotalMesAnterior() / r.getVoosAnterior();
-        }
-        return calcularValorAnterior(r.getCustoPorVoo(), numero(raiz, "variacao_vs_mes_anterior_pct", 0.0));
     }
 
     private Double calcularValorAnterior(Double atual, Double variacaoPercentual) {
@@ -117,13 +98,6 @@ public class RelatorioFinanceiroMapper {
             return 0.0;
         }
         return atual / fator;
-    }
-
-    private Double calcularVariacaoPercentual(Double anterior, Double atual) {
-        if (anterior == null || atual == null || Math.abs(anterior) < 0.000001) {
-            return 0.0;
-        }
-        return ((atual - anterior) / anterior) * 100.0;
     }
 
     private String construirEmpresa(JsonNode raiz) {

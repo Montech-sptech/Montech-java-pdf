@@ -5,13 +5,11 @@ public class DiaCusto {
     private Integer dia;
     private Double valor;
     private Double acumulado;
-    private Integer voos;
 
-    public DiaCusto(Integer dia, Double valor, Double acumulado, Integer voos) {
+    public DiaCusto(Integer dia, Double valor, Double acumulado) {
         this.dia = dia;
         this.valor = valor;
         this.acumulado = acumulado;
-        this.voos = voos;
     }
 
     public Integer getDia() {
@@ -26,7 +24,4 @@ public class DiaCusto {
         return acumulado;
     }
 
-    public Integer getVoos() {
-        return voos;
-    }
 }

@@ -25,13 +25,6 @@ public class RelatorioFinanceiro {
     private Double mediaDiariaAnterior;
     private Double variacaoMediaPct;
     private String variacaoMediaNivel;
-    private Integer voos;
-    private Integer voosAnterior;
-    private Double variacaoVoosPct;
-    private Double custoPorVoo;
-    private Double custoPorVooAnterior;
-    private Double variacaoCustoPorVooPct;
-    private String variacaoCustoPorVooNivel;
     private Integer diaMaisCaro;
     private Double valorDiaMaisCaro;
     private Integer diaMaisBarato;
@@ -176,62 +169,6 @@ public class RelatorioFinanceiro {
 
     public void setVariacaoMediaNivel(String variacaoMediaNivel) {
         this.variacaoMediaNivel = variacaoMediaNivel;
-    }
-
-    public Integer getVoos() {
-        return voos;
-    }
-
-    public void setVoos(Integer voos) {
-        this.voos = voos;
-    }
-
-    public Integer getVoosAnterior() {
-        return voosAnterior;
-    }
-
-    public void setVoosAnterior(Integer voosAnterior) {
-        this.voosAnterior = voosAnterior;
-    }
-
-    public Double getVariacaoVoosPct() {
-        return variacaoVoosPct;
-    }
-
-    public void setVariacaoVoosPct(Double variacaoVoosPct) {
-        this.variacaoVoosPct = variacaoVoosPct;
-    }
-
-    public Double getCustoPorVoo() {
-        return custoPorVoo;
-    }
-
-    public void setCustoPorVoo(Double custoPorVoo) {
-        this.custoPorVoo = custoPorVoo;
-    }
-
-    public Double getCustoPorVooAnterior() {
-        return custoPorVooAnterior;
-    }
-
-    public void setCustoPorVooAnterior(Double custoPorVooAnterior) {
-        this.custoPorVooAnterior = custoPorVooAnterior;
-    }
-
-    public Double getVariacaoCustoPorVooPct() {
-        return variacaoCustoPorVooPct;
-    }
-
-    public void setVariacaoCustoPorVooPct(Double variacaoCustoPorVooPct) {
-        this.variacaoCustoPorVooPct = variacaoCustoPorVooPct;
-    }
-
-    public String getVariacaoCustoPorVooNivel() {
-        return variacaoCustoPorVooNivel;
-    }
-
-    public void setVariacaoCustoPorVooNivel(String variacaoCustoPorVooNivel) {
-        this.variacaoCustoPorVooNivel = variacaoCustoPorVooNivel;
     }
 
     public Integer getDiaMaisCaro() {

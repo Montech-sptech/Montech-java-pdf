@@ -88,15 +88,6 @@
                  th:text="(${r.variacaoTotalPct} > 0 ? '+' : '') + ${#numbers.formatDecimal(r.variacaoTotalPct, 1, 'POINT', 1, 'COMMA')} + '%'">+0,0%</div>
             <div class="desc" th:text="'R$ ' + ${#numbers.formatDecimal(r.variacaoTotalUsd, 1, 'POINT', 2, 'COMMA')} + ' de variação sobre os R$ ' + ${#numbers.formatDecimal(r.totalMesAnterior, 1, 'POINT', 2, 'COMMA')} + ' do mês anterior'">Detalhe</div>
         </td>
-        <td class="kpi">
-            <div class="rotulo">Custo por voo</div>
-            <div class="valor" th:text="'R$ ' + ${#numbers.formatDecimal(r.custoPorVoo, 1, 'POINT', 2, 'COMMA')}">R$ 0,00</div>
-            <div class="desc">
-        <span th:class="${r.variacaoCustoPorVooNivel}"
-              th:text="(${r.variacaoCustoPorVooPct} > 0 ? '+' : '') + ${#numbers.formatDecimal(r.variacaoCustoPorVooPct, 1, 'POINT', 1, 'COMMA')} + '%'">-0,0%</span>
-                <span th:text="'vs. R$ ' + ${#numbers.formatDecimal(r.custoPorVooAnterior, 1, 'POINT', 2, 'COMMA')} + ' em ' + ${r.mesAnterior}">vs. mês anterior</span>
-            </div>
-        </td>
     </tr>
 </table>
 
@@ -110,14 +101,6 @@
         <span th:class="${r.variacaoMediaNivel}"
               th:text="(${r.variacaoMediaPct} > 0 ? '+' : '') + ${#numbers.formatDecimal(r.variacaoMediaPct, 1, 'POINT', 1, 'COMMA')} + '%'">-0,0%</span>
                 <span th:text="'vs. R$ ' + ${#numbers.formatDecimal(r.mediaDiariaAnterior, 1, 'POINT', 2, 'COMMA')} + ' / dia'">vs. mês anterior</span>
-            </div>
-        </td>
-        <td class="kpi">
-            <div class="rotulo">Voos do aeroporto no mês</div>
-            <div class="valor" th:text="${#numbers.formatInteger(r.voos, 1, 'POINT')}">0</div>
-            <div class="desc">
-                <span class="neutral" th:text="(${r.variacaoVoosPct} > 0 ? '+' : '') + ${#numbers.formatDecimal(r.variacaoVoosPct, 1, 'POINT', 1, 'COMMA')} + '%'">+0,0%</span>
-                <span th:text="'vs. ' + ${#numbers.formatInteger(r.voosAnterior, 1, 'POINT')} + ' em ' + ${r.mesAnterior}">vs. mês anterior</span>
             </div>
         </td>
         <td class="kpi">
@@ -166,15 +149,13 @@
         <thead>
         <tr>
             <th style="width: 32%;">Serviço</th>
-            <th style="width: 38%;">Tecnologia (AWS)</th>
-            <th class="numero" style="width: 18%;">Valor</th>
-            <th class="numero" style="width: 12%;">% do custo</th>
+            <th class="numero" style="width: 36%;">Valor</th>
+            <th class="numero" style="width: 32%;">% do custo</th>
         </tr>
         </thead>
         <tbody>
         <tr th:each="s : ${r.servicos}">
             <td th:text="${s.nome}">Serviço</td>
-            <td th:text="${s.servicoAws}">AWS</td>
             <td class="numero" th:text="'R$ ' + ${#numbers.formatDecimal(s.valor, 1, 'POINT', 2, 'COMMA')}">R$ 0,00</td>
             <td class="numero" th:text="${#numbers.formatDecimal(s.pct, 1, 'POINT', 1, 'COMMA')} + '%'">0,0%</td>
         </tr>
@@ -209,19 +190,6 @@
             <td class="numero" th:class="'numero ' + ${r.variacaoMediaNivel}"
                 th:text="(${r.variacaoMediaPct} > 0 ? '+' : '') + ${#numbers.formatDecimal(r.variacaoMediaPct, 1, 'POINT', 1, 'COMMA')} + '%'">0</td>
         </tr>
-        <tr>
-            <td>Voos do aeroporto</td>
-            <td class="numero" th:text="${#numbers.formatInteger(r.voos, 1, 'POINT')}">0</td>
-            <td class="numero" th:text="${#numbers.formatInteger(r.voosAnterior, 1, 'POINT')}">0</td>
-            <td class="numero neutral" th:text="(${r.variacaoVoosPct} > 0 ? '+' : '') + ${#numbers.formatDecimal(r.variacaoVoosPct, 1, 'POINT', 1, 'COMMA')} + '%'">0</td>
-        </tr>
-        <tr>
-            <td>Custo por voo</td>
-            <td class="numero" th:text="'R$ ' + ${#numbers.formatDecimal(r.custoPorVooAnterior, 1, 'POINT', 2, 'COMMA')}">0</td>
-            <td class="numero" th:text="'R$ ' + ${#numbers.formatDecimal(r.custoPorVoo, 1, 'POINT', 2, 'COMMA')}">0</td>
-            <td class="numero" th:class="'numero ' + ${r.variacaoCustoPorVooNivel}"
-                th:text="(${r.variacaoCustoPorVooPct} > 0 ? '+' : '') + ${#numbers.formatDecimal(r.variacaoCustoPorVooPct, 1, 'POINT', 1, 'COMMA')} + '%'">0</td>
-        </tr>
         </tbody>
     </table>
 </div>
@@ -236,7 +204,6 @@
             <th>Dia</th>
             <th class="numero">Gasto do dia</th>
             <th class="numero">Gasto acumulado</th>
-            <th class="numero">Voos</th>
         </tr>
         </thead>
         <tbody>
@@ -244,7 +211,6 @@
             <td th:text="${#numbers.formatInteger(d.dia, 2, 'POINT')} + '/10'">01/10</td>
             <td class="numero" th:text="'R$ ' + ${#numbers.formatDecimal(d.valor, 1, 'POINT', 2, 'COMMA')}">R$ 0,00</td>
             <td class="numero" th:text="'R$ ' + ${#numbers.formatDecimal(d.acumulado, 1, 'POINT', 2, 'COMMA')}">R$ 0,00</td>
-            <td class="numero" th:text="${d.voos}">0</td>
         </tr>
         </tbody>
     </table>
